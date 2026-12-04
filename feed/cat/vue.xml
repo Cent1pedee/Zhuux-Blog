@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>煮雪话河山 · Vue</title>
+    <link>https://blog.zhuux.cn/</link>
+    <description>如月之恒，如日之升</description>
+    <language>zh-CN</language>
+    <lastBuildDate>Wed, 08 Jan 2025 15:41:28 GMT</lastBuildDate>
+    <managingEditor>62405816@qq.com (煮雪话河山)</managingEditor>
+    <atom:link href="https://blog.zhuux.cn/feed/cat/vue.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Vue项目准备工作</title>
+      <link>https://blog.zhuux.cn/posts/517785ce</link>
+      <guid isPermaLink="true">https://blog.zhuux.cn/posts/517785ce</guid>
+      <pubDate>Wed, 08 Jan 2025 15:41:28 GMT</pubDate>
+      <description>在一个新的Vue项目开始之前，有一些准备工作是十分必要的，一个清晰、易于扩展的项目结构能帮助团队协作，并确保随着项目增大，不会出现难以维护的混乱代码。 Vue.js依赖于Node.js和npm（Node包管理器）。你可以从Node.js官网…</description>
+      <content:encoded><![CDATA[<h2 id="vue项目准备工作"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#vue项目准备工作">#</a>Vue项目准备工作</h2>
+<p>在一个新的Vue项目开始之前，有一些准备工作是十分必要的，一个清晰、易于扩展的项目结构能帮助团队协作，并确保随着项目增大，不会出现难以维护的混乱代码。</p>
+<h2 id="安装创建项目"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#安装创建项目">#</a>安装创建项目</h2>
+<h3 id="1-安装nodejs"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#1-安装nodejs">#</a>1. 安装Node.js</h3>
+<p>Vue.js依赖于Node.js和npm（Node包管理器）。你可以从<a href="https://nodejs.org/zh-cn">Node.js官网</a>下载并安装最新版本的Node.js，这将同时安装npm。</p>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="bash" data-theme="github-light-default github-dark-default"><code data-language="bash" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E"># 检查Node.js版本</span></span>
+<span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">node</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -v</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E"># 检查npm版本</span></span>
+<span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -v</span></span></code></pre></figure>
+<p>推荐使用<span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>pnpm</span></span></code></span>进行后续步骤的安装以及使用，pnpm 本质上就是一个包管理器，这一点跟 npm/yarn 没有区别，但它有两个很关键的优势：</p>
+<ul>
+<li>包安装速度极快</li>
+<li>磁盘空间利用非常高效</li>
+</ul>
+<p>它的安装也非常简单：</p>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="bash" data-theme="github-light-default github-dark-default"><code data-language="bash" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">npm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> i</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -g</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> pnpm</span></span></code></pre></figure>
+<h3 id="2-创建一个vue应用"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#2-创建一个vue应用">#</a>2. 创建一个Vue应用</h3>
+<p>确保你安装了最新版本的 <a href="https://nodejs.org/zh-cn">Node.js</a>，并且你的当前工作目录正是打算创建项目的目录。在命令行中运行以下命令：</p>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="bash" data-theme="github-light-default github-dark-default"><code data-language="bash" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">pnpm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> create</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> vue@latest</span></span></code></pre></figure>
+<p>这一指令将会安装并执行 <a href="https://github.com/vuejs/create-vue">create-vue</a>，它是 Vue 官方的项目脚手架工具。你将会看到一些诸如 <a href="https://www.tslang.cn/">TypeScript</a> 和测试支持之类的可选功能提示：</p>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="text" data-theme="github-light-default github-dark-default"><code data-language="text" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span>✔ Project name: … &#x3C;your-project-name></span></span>
+<span data-line=""><span>✔ Add TypeScript? … No / Yes</span></span>
+<span data-line=""><span>✔ Add JSX Support? … No / Yes</span></span>
+<span data-line=""><span>✔ Add Vue Router for Single Page Application development? … No / Yes</span></span>
+<span data-line=""><span>✔ Add Pinia for state management? … No / Yes</span></span>
+<span data-line=""><span>✔ Add Vitest for Unit testing? … No / Yes</span></span>
+<span data-line=""><span>✔ Add an End-to-End Testing Solution? … No / Cypress / Nightwatch / Playwright</span></span>
+<span data-line=""><span>✔ Add ESLint for code quality? … No / Yes</span></span>
+<span data-line=""><span>✔ Add Prettier for code formatting? … No / Yes</span></span>
+<span data-line=""><span>✔ Add Vue DevTools 7 extension for debugging? (experimental) … No / Yes</span></span>
+<span data-line=""> </span>
+<span data-line=""><span>Scaffolding project in ./&#x3C;your-project-name>...</span></span>
+<span data-line=""><span>Done.</span></span></code></pre></figure>
+<p>在项目被创建后，通过以下步骤安装依赖并启动开发服务器：</p>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="bash" data-theme="github-light-default github-dark-default"><code data-language="bash" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">cd</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> &#x3C;</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">your-project-nam</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">e</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">></span></span>
+<span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">pnpm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> install</span></span>
+<span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">pnpm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> run</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> dev</span></span></code></pre></figure>
+<h3 id="3-项目结构"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#3-项目结构">#</a>3. 项目结构</h3>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="text" data-theme="github-light-default github-dark-default"><code data-language="text" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span>my-project</span></span>
+<span data-line=""><span>├── node_modules/    # 项目依赖</span></span>
+<span data-line=""><span>├── public/          # 公共资源</span></span>
+<span data-line=""><span>├── src/             # 源代码</span></span>
+<span data-line=""><span>│   ├── api/         # 接口api</span></span>
+<span data-line=""><span>│   ├── assets/      # 静态资源</span></span>
+<span data-line=""><span>│   ├── router/      # Vue路由</span></span>
+<span data-line=""><span>│   ├── components/  # Vue组件</span></span>
+<span data-line=""><span>│   ├── utils/       # 全局工具函数</span></span>
+<span data-line=""><span>│   ├── views/       # 视图文件</span></span>
+<span data-line=""><span>│   ├── App.vue      # 根组件</span></span>
+<span data-line=""><span>│   ├── main.js      # 入口文件</span></span>
+<span data-line=""><span>├── .gitignore       # Git忽略文件</span></span>
+<span data-line=""><span>├── package.json     # 项目配置文件</span></span>
+<span data-line=""><span>├── README.md        # 项目说明文件</span></span></code></pre></figure>
+<h2 id="项目配置"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#项目配置">#</a>项目配置</h2>
+<h3 id="1-调整项目目录"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#1-调整项目目录">#</a>1. 调整项目目录</h3>
+<p>默认生成的目录结构不满足我们的开发需求，因此需要做一些自定义改动。主要是两个工作：</p>
+<ul>
+<li>删除初始化的默认文件</li>
+<li>修改剩余代码内容</li>
+<li>新增调整我们需要的目录结构</li>
+<li>拷贝初始化资源文件，安装预处理器插件</li>
+</ul>
+<h4 id="11-删除多余文件"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#11-删除多余文件">#</a>1.1 删除多余文件</h4>
+<h4 id="12-修改文件内容"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#12-修改文件内容">#</a>1.2 修改文件内容</h4>
+<p><span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>src/router/index.js</span></span></code></span></p>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="js" data-theme="github-light-default github-dark-default"><code data-language="js" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { createRouter, createWebHistory } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'vue-router'</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> router</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> createRouter</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  history: </span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">createWebHistory</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">meta</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.env.</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">BASE_URL</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">),</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  routes: []</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">})</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> default</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> router</span></span></code></pre></figure>
+<p><span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>src/App.vue</span></span></code></span></p>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="vue" data-theme="github-light-default github-dark-default"><code data-language="vue" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">script</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> setup</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>&#x3C;/</span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">script</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">></span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">template</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">></span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  &#x3C;</span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">div</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">></span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    &#x3C;</span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">router-view</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>&#x3C;/</span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">router-view</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">></span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  &#x3C;/</span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">div</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">></span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;/</span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">template</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">></span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">&#x3C;</span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">style</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> scoped</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">>&#x3C;/</span><span style="--shiki-light:#116329;--shiki-dark:#7EE787">style</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">></span></span></code></pre></figure>
+<p><span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>src/main.js</span></span></code></span></p>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="js" data-theme="github-light-default github-dark-default"><code data-language="js" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { createApp } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'vue'</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { createPinia } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'pinia'</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> App </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> './App.vue'</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> router </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> './router'</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> app</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> createApp</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(App)</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">app.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">use</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">createPinia</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">())</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">app.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">use</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(router)</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">app.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">mount</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'#app'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span></code></pre></figure>
+<h4 id="13-新增目录-api-utils"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#13-新增目录-api-utils">#</a>1.3 新增目录 /api /utils</h4>
+<h4 id="14-引入样式"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#14-引入样式">#</a>1.4 引入样式</h4>
+<p>将项目需要的全局样式 和 图片文件，复制到 assets 文件夹中,  并将全局样式在main.js中引入</p>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="js" data-theme="github-light-default github-dark-default"><code data-language="js" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@/assets/main.scss'</span></span></code></pre></figure>
+<h3 id="2-选择并配置代码风格与规范"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#2-选择并配置代码风格与规范">#</a>2. 选择并配置代码风格与规范</h3>
+<p>为了确保团队中的每个开发者都有一致的代码风格，避免低质量代码和不一致的代码格式，配置 <em>ESlint</em> 来检查代码质量并使用 <em>Prittier</em> 自动格式化代码，使用 <em>Husky</em> 来自动触发 Git 提交前的检查。</p>
+<h4 id="21-eslint--prettier-配置代码风格"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#21-eslint--prettier-配置代码风格">#</a>2.1 ESLint &#x26; Prettier 配置代码风格</h4>
+<p><strong>环境同步：</strong></p>
+<ol>
+<li><strong>安装了插件 ESlint，开启保存自动修复</strong></li>
+<li><strong>禁用了插件 Prettier，并关闭保存自动格式化</strong></li>
+</ol>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="jsx" data-theme="github-light-default github-dark-default"><code data-language="jsx" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// ESlint插件 + Vscode配置 实现自动格式化修复</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"editor.codeActionsOnSave"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: {</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">    "source.fixAll"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'always'</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">},</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"editor.formatOnSave"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">false</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">,</span></span></code></pre></figure>
+<p><strong>配置文件 eslint.config.js</strong></p>
+<ol>
+<li>
+<p>Prettier 风格配置 <a href="https://prettier.io/docs/en/options.html">https://prettier.io</a></p>
+<ul>
+<li>单引号</li>
+<li>不使用分号</li>
+<li>每行宽度至多80字符</li>
+<li>不加对象|数组最后逗号</li>
+<li>换行符号不限制（win mac 不一致）</li>
+</ul>
+</li>
+<li>
+<p>vue组件名称多单词组成（忽略index.vue）</p>
+</li>
+<li>
+<p>props解构（关闭）</p>
+</li>
+</ol>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="jsx" data-theme="github-light-default github-dark-default"><code data-language="jsx" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">    rules</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: {</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">      'prettier/prettier'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: [</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">        'warn'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">,</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        {</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          singleQuote: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// 单引号</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          semi: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">false</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// 无分号</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          printWidth: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">100</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// 每行宽度至多 100 字符</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          trailingComma: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'none'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// 不加对象/数组最后的逗号</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          endOfLine: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'auto'</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E"> // 换行符自动检测（Windows 和 Unix 系统兼容）</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        }</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      ],</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">      'vue/multi-word-component-names'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: [</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">        'warn'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">,</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        {</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">          ignores: [</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'index'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">] </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// 忽略 index.vue 的多词名称校验</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">        }</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">      ],</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">      'vue/no-setup-props-destructure'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'off'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">, </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// 允许 props 解构</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">      'no-undef'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'error'</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E"> // 未定义变量报错</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    }</span></span></code></pre></figure>
+<h4 id="22-基于-husky-的代码检查工作流"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#22-基于-husky-的代码检查工作流">#</a>2.2 基于 husky 的代码检查工作流</h4>
+<p>husky 是一个 git hooks 工具  ( git的钩子工具，可以在特定时机执行特定的命令 )</p>
+<p><strong>husky 配置</strong></p>
+<ol>
+<li>
+<p>git初始化 git init</p>
+</li>
+<li>
+<p>初始化 husky 工具配置  <a href="https://typicode.github.io/husky/">https://typicode.github.io/husky/</a></p>
+</li>
+</ol>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="bash" data-theme="github-light-default github-dark-default"><code data-language="bash" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">pnpm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> dlx</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> husky-init</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> &#x26;&#x26; </span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">pnpm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> install</span></span></code></pre></figure>
+<ol start="3">
+<li>修改 .husky/pre-commit 文件</li>
+</ol>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="bash" data-theme="github-light-default github-dark-default"><code data-language="bash" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">pnpm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> lint</span></span></code></pre></figure>
+<p><strong>问题：</strong> 默认进行的是全量检查，耗时问题，历史问题。</p>
+<h4 id="23-lint-staged-配置"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#23-lint-staged-配置">#</a>2.3 lint-staged 配置</h4>
+<ol>
+<li>安装</li>
+</ol>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="bash" data-theme="github-light-default github-dark-default"><code data-language="bash" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">pnpm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> i</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> lint-staged</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -D</span></span></code></pre></figure>
+<ol start="2">
+<li>配置 <span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>package.json</span></span></code></span></li>
+</ol>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="jsx" data-theme="github-light-default github-dark-default"><code data-language="jsx" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">{</span></span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">  // ... 省略 ...</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">  "lint-staged"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: {</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">    "*.{js,ts,vue}"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: [</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">      "eslint --fix"</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    ]</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">{</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">  "scripts"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: {</span></span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">    // ... 省略 ...</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">    "lint-staged"</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">: </span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">"lint-staged"</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">}</span></span></code></pre></figure>
+<ol start="3">
+<li>修改 .husky/pre-commit 文件</li>
+</ol>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="bash" data-theme="github-light-default github-dark-default"><code data-language="bash" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">pnpm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> lint-staged</span></span></code></pre></figure>
+<h3 id="3-pinia---构建用户仓库和持久化"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#3-pinia---构建用户仓库和持久化">#</a>3. Pinia - 构建用户仓库和持久化</h3>
+<p><span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>官方文档</span></span></code></span>：<a href="https://prazdevs.github.io/pinia-plugin-persistedstate/zh/">https://prazdevs.github.io/pinia-plugin-persistedstate/zh/</a></p>
+<h4 id="31-安装使用配置插件"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#31-安装使用配置插件">#</a>3.1 安装使用配置插件</h4>
+<ul>
+<li>安装插件 pinia-plugin-persistedstate</li>
+</ul>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="bash" data-theme="github-light-default github-dark-default"><code data-language="bash" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">pnpm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> add</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> pinia-plugin-persistedstate</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> -D</span></span></code></pre></figure>
+<ul>
+<li>使用 main.js</li>
+</ul>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="js" data-theme="github-light-default github-dark-default"><code data-language="js" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> persist </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'pinia-plugin-persistedstate'</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">...</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">app.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">use</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">createPinia</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">().</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">use</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(persist))</span></span></code></pre></figure>
+<ul>
+<li>配置 stores/user.js （这里以用户Token为例子）</li>
+</ul>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="js" data-theme="github-light-default github-dark-default"><code data-language="js" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { defineStore } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'pinia'</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { ref } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'vue'</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// 用户模块</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> useUserStore</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> defineStore</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span></span>
+<span data-line=""><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">  'big-user'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">,</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  () </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">    const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> token</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> ref</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">''</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// 定义 token</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">    const</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> setToken</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">t</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> (token.value </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> t) </span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// 设置 token</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">    return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { token, setToken }</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  },</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  {</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">    persist: </span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF">true</span><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E"> // 持久化</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span></code></pre></figure>
+<h4 id="32-配置仓库统一管理"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#32-配置仓库统一管理">#</a>3.2 配置仓库统一管理</h4>
+<p>将所有的<span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>Pinia模块</span></span></code></span>集中在<span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>store/index.js</span></span></code></span>中，可以作为状态管理的入口文件。通过这种方式，可以快速找到所有的状态管理逻辑，提高代码的可维护性和清晰度。</p>
+<ul>
+<li><span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>src/main.js</span></span></code></span>:</li>
+</ul>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="js" data-theme="github-light-default github-dark-default"><code data-language="js" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { createApp } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'vue'</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> App </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> './App.vue'</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> router </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> './router'</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> pinia </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@/stores/index'</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> '@/assets/main.scss'</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> app</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> createApp</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(App)</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">app.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">use</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(pinia)</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">app.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">use</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(router)</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">app.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">mount</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF">'#app'</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span></code></pre></figure>
+<ul>
+<li><span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>src/stores/index.js</span></span></code></span></li>
+</ul>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="js" data-theme="github-light-default github-dark-default"><code data-language="js" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> { createPinia } </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'pinia'</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> persist </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'pinia-plugin-persistedstate'</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> pinia</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF"> createPinia</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">()</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">pinia.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">use</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(persist)</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> default</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> pinia</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">//接收模块的所有按需导出</span></span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">//等价于</span></span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// import { useUserStore } from './modules/user'</span></span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">// export { useUserStore }</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> *</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> './modules/user'</span></span></code></pre></figure>
+<p>至此，您已经完成了Pinia仓库的统一管理，现在由<span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>stores/index.js</span></span></code></span>统一导出，导入路径统一<span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>./stores</span></span></code></span>，仓库维护在 <span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>src/stores/modules</span></span></code></span>中</p>
+<h3 id="4-axios---数据交互"><a class="heading-anchor" data-anchor-copy="true" aria-label="复制本节链接" href="#4-axios---数据交互">#</a>4. Axios - 数据交互</h3>
+<p>大多数情况下都会使用<span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>axios</span></span></code></span>来请求后端接口，一般都会对axios进行一些配置（比如：配置基础地址等等），一般项目开发中，对axios进行基本的二次封装，单独封装到一个模块中，便于使用</p>
+<ul>
+<li>1.安装<span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>axios</span></span></code></span></li>
+</ul>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="bash" data-theme="github-light-default github-dark-default"><code data-language="bash" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#953800;--shiki-dark:#FFA657">pnpm</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> add</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> axios</span></span></code></pre></figure>
+<ul>
+<li>2.新建<span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>utils/request.js</span></span></code></span>封装<span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>axios</span></span></code></span>模块</li>
+</ul>
+<p>利用<a href="http://www.axios-js.com/zh-cn/docs/#axios-create-config"><span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>axios.create</span></span></code></span></a>来创建一个自定义的<span data-rehype-pretty-code-figure=""><code data-language="text" data-theme="github-light-default github-dark-default"><span data-line=""><span>axios</span></span></code></span>来使用：</p>
+<figure data-rehype-pretty-code-figure=""><pre tabindex="0" data-language="js" data-theme="github-light-default github-dark-default"><code data-language="js" data-theme="github-light-default github-dark-default" style="display: grid;"><span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">import</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> axios </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">from</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'axios'</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> baseURL</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#0A3069;--shiki-dark:#A5D6FF"> 'api基地址'</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">const</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> instance</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> =</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> axios.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">create</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">({</span></span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">  // TODO 1. 基础地址，超时时间</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">})</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">instance.interceptors.request.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">use</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  (</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">config</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">    // TODO 2. 携带token</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">    return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> config</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  },</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  (</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">err</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> Promise</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">reject</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(err)</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">instance.interceptors.response.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">use</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  (</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">res</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">    // TODO 3. 处理业务失败</span></span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">    // TODO 4. 摘取核心响应数据</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">    return</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> res</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  },</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  (</span><span style="--shiki-light:#953800;--shiki-dark:#FFA657">err</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">) </span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">=></span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> {</span></span>
+<span data-line=""><span style="--shiki-light:#6E7781;--shiki-dark:#8B949E">    // TODO 5. 处理401错误</span></span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">    return</span><span style="--shiki-light:#0550AE;--shiki-dark:#79C0FF"> Promise</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">.</span><span style="--shiki-light:#8250DF;--shiki-dark:#D2A8FF">reject</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">(err)</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">  }</span></span>
+<span data-line=""><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3">)</span></span>
+<span data-line=""> </span>
+<span data-line=""><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72">export</span><span style="--shiki-light:#CF222E;--shiki-dark:#FF7B72"> default</span><span style="--shiki-light:#1F2328;--shiki-dark:#E6EDF3"> instance</span></span></code></pre></figure>]]></content:encoded>
+      <category>Vue</category>
+      <category>Vue</category>
+      <category>学习笔记</category>
+    </item>
+  </channel>
+</rss>
